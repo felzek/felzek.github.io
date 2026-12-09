@@ -64,7 +64,7 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
 .corner { display: block; position: absolute; z-index: 1; width: 12px; height: 12px; border: 0 solid #858784; pointer-events: none; }
 .tl { top: 0; left: 0; border-width: 1px 0 0 1px; }.tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
 .bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }.br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
-figcaption { justify-content: space-between; margin-top: 15px; color: var(--mist); font-size: .75rem; letter-spacing: .09em; }
+figcaption { position: relative; z-index: 2; justify-content: space-between; margin-top: 15px; color: var(--mist); font-size: .75rem; letter-spacing: .09em; }
 .study-name, .motion { gap: 10px; }
 .wave { height: 17px; display: flex; gap: 2px; align-items: center; }
 .wave b { width: 1px; height: 5px; background: currentColor; }
@@ -140,7 +140,7 @@ footer { border-top: 1px solid var(--rule); }
   .mark { transform: scale(.84); transform-origin: left center; margin-right: -3px; }.mast nav { gap: 15px; font-size: .875rem; }.nav-github { padding: 7px 12px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 30px; padding-block: 30px 22px; }
   .hero-copy { padding: 0; }.hero h1 { font-size: clamp(4.6rem,14.7vw,7.4rem); margin: 20px 0 17px -.055em; line-height: 1; }
-  .hero h1 span, .hero h1 em { display: inline; }.hero h1 em { margin-left: .12em; }
+  .hero h1 span, .hero h1 em { display: inline; }.hero h1 em { margin-left: .17em; }
   .hero-intro { max-width: 35em; }.actions { margin-top: 19px; }.instrument { width: 100%; }
   .art-frame { height: clamp(230px,62vw,320px); }.sculpture { inset: -9% 0; }figcaption { margin-top: 6px; }
   .work-section, .people-section { padding-block: 43px 55px; }.section-top { align-items: flex-start; flex-direction: column; gap: 19px; margin-bottom: 23px; }
