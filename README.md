@@ -1,6 +1,6 @@
 # Fieldwork
 
-Yukon Peng’s personal engineering portfolio, with a featured profile for Hiroshi Kaji. The site is written in HTML, CSS, and JavaScript and runs directly on GitHub Pages.
+Yukon Peng’s personal engineering portfolio. The site is written in HTML, CSS, and JavaScript and runs directly on GitHub Pages.
 
 ## Preview
 
@@ -8,6 +8,4 @@ Run `python3 -m http.server 8000` from the repository root, then open [localhost
 
 ## Contents
 
-The homepage links to two engineer profiles and four project pages. All profiles and project summaries render as HTML. JavaScript adds project filtering and controls the motion preference. The WebGL sculpture uses a static poster on devices without WebGL and respects reduced-motion settings.
-
-Yukon’s projects link to their public GitHub repositories. Hiroshi’s featured work links to the original products and to [his own portfolio](https://www.willowtech.me/).
+The homepage links to Yukon’s profile, FreedomCoder, and Ciguang Vocabulary. All pages work with JavaScript disabled. Motion enhancements include a draggable and keyboard-rotatable WebGL sculpture, scroll entrances, and shared project-cover transitions in supporting browsers. The homepage motion control remembers the visitor’s choice. A still image stands in for the sculpture when WebGL is unavailable.

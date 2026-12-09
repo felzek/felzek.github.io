@@ -1,52 +1,61 @@
 (() => {
-  const motion = document.querySelector('#motion');
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function storedPreference() {
-    try { return localStorage.getItem('fieldwork-motion'); }
-    catch { return null; }
-  }
-  function setMotion(enabled) {
-    document.documentElement.dataset.motion = enabled ? 'playing' : 'paused';
-    if (motion) {
-      motion.querySelector('span').textContent = enabled ? 'Pause motion' : 'Play motion';
-      motion.hidden = !document.querySelector('.sculpture[data-ready]');
+  const root = document.documentElement;
+  const motionButton = document.querySelector('#motion');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let savedMotion;
+  try { savedMotion = localStorage.getItem('fieldwork-motion'); } catch {}
+
+  function updateMotion() {
+    const enabled = savedMotion ? savedMotion === 'playing' : !preference.matches;
+    root.dataset.motion = enabled ? 'playing' : 'paused';
+    if (motionButton) {
+      motionButton.querySelector('span').textContent = enabled ? 'Pause motion' : 'Play motion';
+      motionButton.hidden = false;
     }
     document.dispatchEvent(new CustomEvent('portfolio-motion', { detail: enabled }));
   }
-  function updatePreference() {
-    const saved = storedPreference();
-    setMotion(saved ? saved === 'playing' : !preference.matches);
-  }
-  updatePreference();
-  preference.addEventListener('change', updatePreference);
-  motion?.addEventListener('click', () => {
-    const enabled = document.documentElement.dataset.motion === 'paused';
-    try { localStorage.setItem('fieldwork-motion', enabled ? 'playing' : 'paused'); }
-    catch { /* Motion controls also work with storage disabled. */ }
-    setMotion(enabled);
+  updateMotion();
+  preference.addEventListener('change', updateMotion);
+  motionButton?.addEventListener('click', () => {
+    savedMotion = root.dataset.motion === 'playing' ? 'paused' : 'playing';
+    try { localStorage.setItem('fieldwork-motion', savedMotion); } catch {}
+    updateMotion();
   });
 
-  const filters = document.querySelector('.filters');
-  if (!filters) return;
-  filters.hidden = false;
-  const cards = [...document.querySelectorAll('.project[data-person]')];
-  const buttons = [...filters.querySelectorAll('button')];
-  function show(filter) {
-    const selected = buttons.some(button => button.dataset.filter === filter) ? filter : 'all';
-    for (const card of cards) card.hidden = selected !== 'all' && card.dataset.person !== selected;
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === selected));
-    document.getElementById('results-count').textContent = cards.filter(card => !card.hidden).length + ' projects shown';
+  // Each cover moves from its archive card into the corresponding case study.
+  // On return visits, the browser can run the same transition in reverse.
+  for (const type of ['pageswap', 'pagereveal']) {
+    window.addEventListener(type, event => {
+      if (root.dataset.motion === 'paused') event.viewTransition?.skipTransition();
+    });
   }
-  const readFilter = () => show(new URL(location.href).searchParams.get('engineer'));
-  readFilter();
-  window.addEventListener('popstate', readFilter);
-  for (const button of buttons) button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    const url = new URL(location.href);
-    if (filter === 'all') url.searchParams.delete('engineer');
-    else url.searchParams.set('engineer', filter);
-    url.hash = 'work';
-    if (location.href !== url.href) history.pushState(null, '', url);
-    show(filter);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { savedMotion = localStorage.getItem('fieldwork-motion'); } catch {}
+    updateMotion();
+  });
+
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const active = new Set();
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (root.dataset.motion !== 'playing' || entry.target.matches(':focus-within')) continue;
+      const animation = entry.target.animate([
+        { opacity: 0.4, transform: 'translateY(24px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], {
+        duration: 650, delay: Math.min(order++, 2) * 80,
+        easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'
+      });
+      active.add(animation);
+      animation.finished.catch(() => {}).finally(() => active.delete(animation));
+    }
+  }, { threshold: .09 });
+  document.querySelectorAll('.project, .about-grid, .case-story h2').forEach(item => observer.observe(item));
+  document.addEventListener('portfolio-motion', event => {
+    if (!event.detail) for (const animation of active) animation.cancel();
   });
 })();

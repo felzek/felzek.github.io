@@ -105,6 +105,7 @@
 
   const fragmentShader = `
     precision mediump float;
+    uniform float sweep;
     varying vec3 vNormal, vPoint;
     varying float vExposure;
     void main() {
@@ -117,6 +118,9 @@
       float light = 0.18 + 0.44*broad + 0.52*glint + 0.42*box + 0.39*edge;
       float depth = clamp(0.83 + vPoint.z * 0.135, 0.48, 1.08);
       float metal = clamp(light * depth * vExposure, 0., 1.);
+      // A narrow band of light travels across the wires once per cycle.
+      float beam = 1.0 - smoothstep(0.0, 0.42, abs(vPoint.x + 0.48 * vPoint.y - sweep));
+      metal = min(1.0, metal + 0.28 * beam * (0.25 + broad));
       gl_FragColor = vec4(metal*0.98, metal*0.99, metal, 1.);
     }`;
 
@@ -156,6 +160,7 @@
   }
   const uRotation = gl.getUniformLocation(program, 'rotation');
   const uScale = gl.getUniformLocation(program, 'scale');
+  const uSweep = gl.getUniformLocation(program, 'sweep');
   const indexCount = mesh.indices.length;
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
@@ -166,14 +171,17 @@
   let clock = 0;
   let previousTime = 0;
   let request = 0;
-  let aimX = 0, aimY = 0, tiltX = 0, tiltY = 0;
+  let yaw = 0, pitch = 0;
+  let drag = null;
+  const hint = document.querySelector('.gesture-hint');
 
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const small = Math.min(canvas.width, canvas.height);
     gl.uniform2f(uScale, small / (2.78 * canvas.width), small / (2.78 * canvas.height));
-    const turn = rotation(0.54 + 0.22*Math.sin(clock*0.20) + tiltY,
-      -0.44 + 0.58*Math.sin(clock*0.15) + tiltX, -0.27 + 0.12*Math.sin(clock*0.13));
+    const turn = rotation(0.54 + 0.22 * Math.sin(clock * 0.20) + pitch,
+      -0.44 + 0.58 * Math.sin(clock * 0.15) + yaw, -0.27 + 0.12 * Math.sin(clock * 0.13));
+    gl.uniform1f(uSweep, (clock % 9) - 4.5);
     gl.uniformMatrix3fv(uRotation, false, turn);
     gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
   }
@@ -198,33 +206,59 @@
     if (delta < 1000 / 30 - 1) return;
     previousTime = now;
     clock += Math.min(delta, 100) / 1000;
-    tiltX += (aimX - tiltX) * 0.08;
-    tiltY += (aimY - tiltY) * 0.08;
     draw();
   }
 
   function schedule() {
     cancelAnimationFrame(request);
     previousTime = 0;
-    if (moving && visible && !document.hidden) request = requestAnimationFrame(animate);
+    if (moving && !drag && visible && !document.hidden && !gl.isContextLost()) request = requestAnimationFrame(animate);
   }
 
   function setMotion(value) {
     moving = value;
-    if (!moving) {
-      aimX = aimY = tiltX = tiltY = 0;
-      draw();
-    }
     schedule();
   }
 
-  frame.addEventListener('pointermove', event => {
-    if (!moving || event.pointerType === 'touch') return;
-    const bounds = frame.getBoundingClientRect();
-    aimX = 0.22 * ((event.clientX - bounds.left) / bounds.width - 0.5);
-    aimY = 0.18 * ((event.clientY - bounds.top) / bounds.height - 0.5);
+  function rotate(dx, dy) {
+    yaw = (yaw + dx) % TAU;
+    pitch = Math.max(-1.4, Math.min(1.4, pitch + dy));
+    draw();
+  }
+
+  frame.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || gl.isContextLost()) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    frame.setPointerCapture(event.pointerId);
+    frame.dataset.dragging = '';
+    schedule();
   });
-  frame.addEventListener('pointerleave', () => { aimX = aimY = 0; });
+  frame.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const factor = Math.PI / Math.max(120, frame.clientWidth);
+    rotate((event.clientX - drag.x) * factor, (event.clientY - drag.y) * factor);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+  });
+  frame.addEventListener('lostpointercapture', event => {
+    if (event.pointerId !== drag?.id) return;
+    drag = null;
+    delete frame.dataset.dragging;
+    schedule();
+  });
+  frame.addEventListener('keydown', event => {
+    const step = Math.PI / 16;
+    const turns = { ArrowRight: [step,0], ArrowLeft: [-step,0], ArrowUp: [0,-step], ArrowDown: [0,step] };
+    if (event.key === 'Home') {
+      yaw = pitch = clock = 0;
+      draw();
+    } else if (Object.hasOwn(turns, event.key)) {
+      rotate(...turns[event.key]);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
   document.addEventListener('portfolio-motion', event => setMotion(Boolean(event.detail)));
   document.addEventListener('visibilitychange', schedule);
   new ResizeObserver(resize).observe(canvas);
@@ -234,12 +268,19 @@
     schedule();
     const poster = frame.querySelector('img');
     if (poster) poster.style.visibility = 'visible';
-    if (motionControl) motionControl.hidden = true;
+    if (hint) hint.hidden = true;
+    frame.removeAttribute('tabindex');
+    frame.removeAttribute('aria-describedby');
+    frame.removeAttribute('role');
+    frame.removeAttribute('aria-label');
     delete frame.dataset.ready;
   });
   resize();
   frame.dataset.ready = 'true';
-  const motionControl = document.getElementById('motion');
-  if (motionControl) motionControl.hidden = false;
+  frame.tabIndex = 0;
+  frame.setAttribute('role', 'group');
+  frame.setAttribute('aria-label', 'Rotate filament sculpture');
+  frame.setAttribute('aria-describedby', 'rotate-help');
+  if (hint) hint.hidden = false;
   schedule();
 })();
