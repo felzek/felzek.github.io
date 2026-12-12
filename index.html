@@ -3,133 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#101213">
   <meta name="description" content="Yukon Peng’s engineering portfolio, featuring personal projects and work from HathawayTech.">
   <meta property="og:title" content="Yukon Peng — Fieldwork">
   <meta property="og:description" content="Yukon Peng’s engineering portfolio, featuring personal projects and work from HathawayTech.">
   <title>Yukon Peng — Fieldwork</title>
-  <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
-  <script defer src="assets/sculpture.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home-motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="shell mast-inner">
-      <a class="brand" href="index.html" aria-label="Fieldwork home">Fieldwork<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
+        <a href="#skills">Skills</a>
         <a href="#work">Work</a>
         <a href="yukon.html">About</a>
-        <a href="https://github.com/felzek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/felzek">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="shell">
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-copy">
-        <p class="eyebrow">Software engineer <span aria-hidden="true">·</span> Austin, Texas</p>
-        <h1 id="hero-name">Yukon <em>Peng</em></h1>
-        <p class="hero-intro">I build local AI tools for developers and spaced-repetition software for language learners.</p>
-        <a class="action-link" href="#work">View projects <span aria-hidden="true">↓</span></a>
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="hero-name">
+      <div class="hero-art" aria-hidden="true">
+        <img src="https://infinitylooper.com/free/posters/hd/IL-AB-2198-1280.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <video id="hero-video" data-src="https://infinitylooper.com/previews/v4/IL-AB-2198.mp4" muted loop playsinline preload="none"></video>
       </div>
-
-      <figure class="instrument">
-        <div class="sculpture">
-          <img src="assets/sculpture.png" alt="A silver filament twists into a three-lobed knot." width="928" height="928" fetchpriority="high">
-          <canvas aria-hidden="true"></canvas>
+      <div class="pond-ripples" aria-hidden="true"></div>
+      <div class="hero-loader">
+        <div class="loader-indicator">
+          <span class="loader-mark" aria-hidden="true"></span>
+          <p role="status">Loading background</p>
         </div>
-        <figcaption>
-          <span>Filament study</span>
-          <div class="sculpture-controls">
-            <span class="gesture-hint" hidden>Drag to rotate</span>
-            <span id="rotate-help" class="sr">Use the arrow keys to rotate. Press Home to reset the view.</span>
-            <button id="motion" class="motion" type="button" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
-          </div>
-        </figcaption>
-      </figure>
+      </div>
+      <div class="shell hero-layout">
+        <div class="intro">
+          <p class="eyebrow">Software engineer</p>
+          <h1 id="hero-name">Yukon <em>Peng</em></h1>
+          <p class="summary">I build local AI tools for developers and spaced-repetition software for language learners.</p>
+          <a class="button button-primary" href="#work">View projects</a>
+        </div>
+        <div class="hero-controls">
+          <p id="video-status" role="status" hidden></p>
+          <button type="button" id="motion" class="motion" hidden>Pause motion</button>
+        </div>
+      </div>
     </section>
 
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected <em>work</em></h2>
+    <section class="shell section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Engineering <em>skills.</em></h2>
+      <div class="skills-grid">
+        <article class="skill-card skill-card--ai" aria-labelledby="skills-ai">
+          <h3 id="skills-ai">Agentic AI &amp; LLMs</h3>
+          <ul class="skill-tags" role="list">
+            <li>Agentic coding workflows</li>
+            <li>Tool-call templates</li>
+            <li>Context engineering</li>
+            <li>Prompt engineering</li>
+            <li>Structured outputs</li>
+            <li>Local LLM inference</li>
+            <li>Python</li>
+            <li>Ollama</li>
+            <li>Qwen</li>
+            <li>Hugging Face</li>
+            <li>GGUF</li>
+          </ul>
+        </article>
+        <article class="skill-card" aria-labelledby="skills-quality">
+          <h3 id="skills-quality">Testing &amp; Reliability</h3>
+          <ul class="skill-tags" role="list">
+            <li>pytest</li>
+            <li>API testing</li>
+            <li>Observability</li>
+            <li>Production logging</li>
+            <li>Incident response</li>
+          </ul>
+        </article>
+        <article class="skill-card" aria-labelledby="skills-backend">
+          <h3 id="skills-backend">Backend Engineering</h3>
+          <ul class="skill-tags" role="list">
+            <li>Go</li>
+            <li>Java</li>
+            <li>TypeScript</li>
+            <li>Spring Boot</li>
+            <li>Node.js</li>
+            <li>REST APIs</li>
+            <li>Microservices</li>
+          </ul>
+        </article>
+        <article class="skill-card" aria-labelledby="skills-data">
+          <h3 id="skills-data">Data &amp; Messaging</h3>
+          <ul class="skill-tags" role="list">
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>Redis</li>
+            <li>Elasticsearch</li>
+            <li>Kafka</li>
+            <li>RabbitMQ</li>
+          </ul>
+        </article>
+        <article class="skill-card" aria-labelledby="skills-cloud">
+          <h3 id="skills-cloud">Cloud &amp; Delivery</h3>
+          <ul class="skill-tags" role="list">
+            <li>AWS</li>
+            <li>Google Cloud</li>
+            <li>Azure</li>
+            <li>Kubernetes</li>
+            <li>Docker</li>
+            <li>Terraform</li>
+            <li>Helm</li>
+            <li>CI/CD</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected <em>work.</em></h2>
       <section class="work-group" aria-labelledby="personal-title">
         <h3 id="personal-title">Personal projects</h3>
-        <div class="projects">
-          <article class="project">
-            <a class="project-link" href="freedomcoder.html">
-              <div class="cover art-freedomcoder"><img src="assets/freedom.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></div>
-              <div class="project-copy">
-                <h4>FreedomCoder</h4>
-                <p>A terminal toolkit for running focused coding tasks with a local language model.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="project">
-            <a class="project-link" href="ciguang.html">
-              <div class="cover art-ciguang"><img src="assets/ciguang.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></div>
-              <div class="project-copy">
-                <h4>Ciguang Vocabulary</h4>
-                <p>Short English vocabulary reviews for Chinese-speaking learners.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-        </div>
+        <ul class="projects">
+          <li><a href="freedomcoder.html"><strong>FreedomCoder</strong><span>A terminal toolkit for coding with a local language model.</span></a></li>
+          <li><a href="ciguang.html"><strong>Ciguang Vocabulary</strong><span>Short English vocabulary reviews for Chinese-speaking learners.</span></a></li>
+        </ul>
       </section>
-
-      <section class="work-group" id="hathawaytech" aria-labelledby="hathawaytech-title">
-        <h3 id="hathawaytech-title">HathawayTech</h3>
-        <div class="projects">
-          <article class="project">
-            <a class="project-link" href="humanizer.html">
-              <div class="cover art-humanizer"><img src="assets/humanizer.webp" alt="" width="840" height="459" loading="lazy" decoding="async"></div>
-              <div class="project-copy">
-                <h4>Humanizer</h4>
-                <p>A writing editor that compares AI-generated drafts with their revisions.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="project">
-            <a class="project-link" href="tickfill-relay.html">
-              <div class="cover art-tickfill-relay"><img src="assets/tickfill.webp" alt="" width="840" height="459" loading="lazy" decoding="async"></div>
-              <div class="project-copy">
-                <h4>Tickfill Relay</h4>
-                <p>A Discord message pipeline for structured signals and simulated trade records.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="project">
-            <a class="project-link" href="tg-search.html">
-              <div class="cover art-tg-search"><img src="assets/tg-search.webp" alt="" width="840" height="459" loading="lazy" decoding="async"></div>
-              <div class="project-copy">
-                <h4>TG Search</h4>
-                <p>A Rust search prototype for Chinese-language queries over public Telegram content.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-        </div>
+      <section class="work-group" id="hathawaytech" aria-labelledby="organization-title">
+        <h3 id="organization-title">HathawayTech</h3>
+        <ul class="projects">
+          <li><a href="humanizer.html"><strong>Humanizer</strong><span>A writing editor for comparing AI-generated drafts with their revisions.</span></a></li>
+          <li><a href="tickfill-relay.html"><strong>Tickfill Relay</strong><span>A Discord message pipeline for structured signals and simulated trade records.</span></a></li>
+          <li><a href="tg-search.html"><strong>TG Search</strong><span>A Rust search prototype for Chinese-language queries over public Telegram content.</span></a></li>
+        </ul>
       </section>
-    </section>
-
-    <section class="people-section" id="profiles" aria-labelledby="about-title">
-      <h2 id="about-title">About <em>me</em></h2>
-      <div>
-        <p>I’m a software engineer in Austin. My projects start with things I do every day, from reviewing code to learning new words.</p>
-        <a class="action-link" href="yukon.html">Read my profile <span aria-hidden="true">→</span></a>
-      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="shell foot">
-      <span>Yukon Peng</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
+  <footer class="shell footer">
+    <span>Yukon Peng</span>
+    <a href="#top">Back to top</a>
   </footer>
 </body>
 </html>
