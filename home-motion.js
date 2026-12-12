@@ -1,5 +1,4 @@
 const hero = document.querySelector('#hero');
-const heroArt = hero.querySelector('.hero-art');
 const ripples = hero.querySelector('.pond-ripples');
 const firstProject = document.querySelector('#work .projects li');
 const video = document.querySelector('#hero-video');
@@ -11,23 +10,23 @@ const wideScreen = matchMedia('(min-width: 800px)');
 let motionEnabled = !reducedMotion.matches;
 let heroInView = true;
 let loaderTimeout;
-let fadeFrame;
+let scrollFrame;
 const activeReveals = new Set();
 
 function effectsEnabled() {
   return motionEnabled && !reducedMotion.matches;
 }
 
-function schedulePondFade() {
-  if (fadeFrame || !effectsEnabled()) return;
+function schedulePondScroll() {
+  if (scrollFrame || !effectsEnabled()) return;
 
-  fadeFrame = requestAnimationFrame(() => {
-    fadeFrame = undefined;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = undefined;
     if (!effectsEnabled()) return;
 
     const { top, height } = hero.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -top / height));
-    heroArt.style.opacity = 1 - progress;
+    hero.style.setProperty('--pond-scroll', progress);
   });
 }
 
@@ -52,8 +51,9 @@ function showPlaybackError(error) {
 }
 
 function updateMotion() {
+  hero.toggleAttribute('data-petals-active', effectsEnabled() && heroInView && !document.hidden);
   if (effectsEnabled()) {
-    schedulePondFade();
+    schedulePondScroll();
   } else {
     ripples.replaceChildren();
     for (const reveal of activeReveals) reveal.cancel();
@@ -98,13 +98,13 @@ reducedMotion.addEventListener('change', () => {
   motionEnabled = !reducedMotion.matches;
   if (reducedMotion.matches) {
     video.removeAttribute('data-has-frame');
-    heroArt.style.removeProperty('opacity');
+    hero.style.removeProperty('--pond-scroll');
   }
   updateMotion();
 });
 document.addEventListener('visibilitychange', updateMotion);
-window.addEventListener('scroll', schedulePondFade, { passive: true });
-window.addEventListener('resize', schedulePondFade);
+window.addEventListener('scroll', schedulePondScroll, { passive: true });
+window.addEventListener('resize', schedulePondScroll);
 for (const type of ['pageswap', 'pagereveal']) {
   window.addEventListener(type, event => {
     if (!effectsEnabled()) event.viewTransition?.skipTransition();

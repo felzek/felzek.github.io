@@ -30,7 +30,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--page); }
 .hero-art, .hero-art :is(img, video), .hero-art::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-art { z-index: -1; }
+.hero-art { z-index: -1; opacity: calc(1 - var(--pond-scroll, 0)); }
 .hero-art :is(img, video) { object-fit: cover; object-position: 47% center; }
 .hero-art video { visibility: hidden; }
 .hero-art video[data-has-frame] { visibility: visible; }
@@ -39,6 +39,43 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
   background:
     linear-gradient(90deg, transparent 41%, #090c0e66 62%, #090c0ee8 100%),
     linear-gradient(0deg, var(--page), #10121370 19%, transparent 36%);
+}
+
+.pond-petals {
+  --petal-travel: 94svh;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 calc(-14svh * var(--pond-scroll, 0));
+  opacity: calc(1 - var(--pond-scroll, 0) * 1.4);
+}
+.hero[data-petals-active]:not([data-loading]) .pond-petals {
+  visibility: visible;
+  --petal-play-state: running;
+}
+.pond-petals span {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1.55;
+  border-radius: 72% 28% 69% 31% / 65% 41% 59% 35%;
+  background: linear-gradient(150deg, #fff7e9 12%, #f1ccbf 50%, #bf7b85 96%);
+  box-shadow: 0 1px 3px #21181f4d;
+  animation: petal-drift var(--duration) linear var(--delay) infinite;
+  animation-play-state: var(--petal-play-state, paused);
+}
+.pond-petals span:nth-child(even) {
+  background: linear-gradient(150deg, #fffbec 15%, #eadbc6 55%, #cca58b 96%);
+}
+@keyframes petal-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(-28deg) rotateY(10deg); opacity: 0; }
+  12% { opacity: .75; }
+  35% { transform: translate3d(calc(var(--drift) * .54), calc(var(--petal-travel) * .35), 0) rotate(30deg) rotateY(55deg); }
+  67% { transform: translate3d(calc(var(--drift) * .42), calc(var(--petal-travel) * .67), 0) rotate(-12deg) rotateY(-30deg); opacity: .65; }
+  100% { transform: translate3d(var(--drift), var(--petal-travel), 0) rotate(54deg) rotateY(45deg); opacity: 0; }
 }
 
 .pond-ripples { position: absolute; inset: 0; pointer-events: none; }
@@ -193,6 +230,8 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
   .mast-inner { min-height: 66px; }
   .hero-art :is(img, video) { object-position: 43% center; }
   .hero-art::after { background: linear-gradient(0deg, var(--page), #101213db 24%, #1012136e 46%, transparent 69%); }
+  .pond-petals { --petal-travel: 64svh; }
+  .pond-petals span:nth-child(n+6) { display: none; }
   .loader-indicator { top: 33%; left: 50%; }
   .hero-layout { min-height: max(660px, 100vh); min-height: max(660px, 100svh); align-content: end; padding-block: 330px 107px; }
   .intro { justify-self: start; width: min(100%, 440px); }
@@ -213,7 +252,7 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pond-ripples { display: none; }
+  .pond-petals, .pond-ripples { display: none; }
   .hero-loader { transition: none; }
   .hero[data-loading] .loader-mark::before, .hero[data-loading] .loader-mark::after { animation: none; }
   .hero[data-loading] .loader-mark::before { opacity: .65; }
