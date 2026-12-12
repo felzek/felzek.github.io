@@ -44,17 +44,17 @@
       observer.unobserve(entry.target);
       if (root.dataset.motion !== 'playing' || entry.target.matches(':focus-within')) continue;
       const animation = entry.target.animate([
-        { opacity: 0.4, transform: 'translateY(24px)' },
+        { opacity: 0.7, transform: 'translateY(8px)' },
         { opacity: 1, transform: 'translateY(0)' }
       ], {
-        duration: 650, delay: Math.min(order++, 2) * 80,
-        easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'
+        duration: 360, delay: Math.min(order++, 2) * 45,
+        easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'backwards'
       });
       active.add(animation);
       animation.finished.catch(() => {}).finally(() => active.delete(animation));
     }
   }, { threshold: .09 });
-  document.querySelectorAll('.project, .about-grid, .case-story h2').forEach(item => observer.observe(item));
+  document.querySelectorAll('.project').forEach(item => observer.observe(item));
   document.addEventListener('portfolio-motion', event => {
     if (!event.detail) for (const animation of active) animation.cancel();
   });

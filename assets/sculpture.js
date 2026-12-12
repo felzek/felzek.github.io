@@ -173,6 +173,8 @@
   let request = 0;
   let yaw = 0, pitch = 0;
   let drag = null;
+  let velocityX = 0, velocityY = 0;
+  const dragFriction = 8;
   const hint = document.querySelector('.gesture-hint');
 
   function draw() {
@@ -205,14 +207,24 @@
     const delta = now - previousTime;
     if (delta < 1000 / 30 - 1) return;
     previousTime = now;
-    clock += Math.min(delta, 100) / 1000;
+    const elapsed = Math.min(delta, 100) / 1000;
+    clock += elapsed;
+    if (Math.hypot(velocityX, velocityY) > 0.015) {
+      const decay = Math.exp(-dragFriction * elapsed);
+      const distance = (1 - decay) / dragFriction;
+      rotate(velocityX * distance, velocityY * distance);
+      velocityX *= decay;
+      velocityY *= decay;
+    }
     draw();
   }
 
   function schedule() {
     cancelAnimationFrame(request);
     previousTime = 0;
-    if (moving && !drag && visible && !document.hidden && !gl.isContextLost()) request = requestAnimationFrame(animate);
+    const canAnimate = moving && visible && !document.hidden && !gl.isContextLost();
+    if (!canAnimate) velocityX = velocityY = 0;
+    if (canAnimate && !drag) request = requestAnimationFrame(animate);
   }
 
   function setMotion(value) {
@@ -223,12 +235,12 @@
   function rotate(dx, dy) {
     yaw = (yaw + dx) % TAU;
     pitch = Math.max(-1.4, Math.min(1.4, pitch + dy));
-    draw();
   }
 
   frame.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || gl.isContextLost()) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    velocityX = velocityY = 0;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp };
     frame.setPointerCapture(event.pointerId);
     frame.dataset.dragging = '';
     schedule();
@@ -236,12 +248,20 @@
   frame.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     const factor = Math.PI / Math.max(120, frame.clientWidth);
-    rotate((event.clientX - drag.x) * factor, (event.clientY - drag.y) * factor);
+    const dx = (event.clientX - drag.x) * factor;
+    const dy = (event.clientY - drag.y) * factor;
+    const elapsed = Math.max(12, event.timeStamp - drag.time) / 1000;
+    velocityX = Math.max(-4, Math.min(4, dx / elapsed));
+    velocityY = Math.max(-4, Math.min(4, dy / elapsed));
+    rotate(dx, dy);
+    draw();
     drag.x = event.clientX;
     drag.y = event.clientY;
+    drag.time = event.timeStamp;
   });
   frame.addEventListener('lostpointercapture', event => {
     if (event.pointerId !== drag?.id) return;
+    if (event.timeStamp - drag.time > 90) velocityX = velocityY = 0;
     drag = null;
     delete frame.dataset.dragging;
     schedule();
@@ -251,12 +271,13 @@
     const turns = { ArrowRight: [step,0], ArrowLeft: [-step,0], ArrowUp: [0,-step], ArrowDown: [0,step] };
     if (event.key === 'Home') {
       yaw = pitch = clock = 0;
-      draw();
     } else if (Object.hasOwn(turns, event.key)) {
       rotate(...turns[event.key]);
     } else {
       return;
     }
+    velocityX = velocityY = 0;
+    draw();
     event.preventDefault();
   });
   document.addEventListener('portfolio-motion', event => setMotion(Boolean(event.detail)));
