@@ -138,11 +138,11 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
 }
 .skill-card--ai {
   grid-column: span 2;
-  border-color: #f0e8d84f;
-  background: radial-gradient(ellipse at 100% 0%, #32312c, #202223 62%);
+  border-color: #ffffff3d;
+  background: radial-gradient(ellipse at 100% 0%, #2d2d2d, #202223 62%);
 }
 .skill-card h3 { color: var(--ink); font-size: clamp(1.12rem, 2vw, 1.37rem); letter-spacing: -.035em; }
-.skill-card--ai h3 { color: var(--accent); font-size: clamp(1.36rem, 2.5vw, 1.8rem); }
+.skill-card--ai h3 { font-size: clamp(1.36rem, 2.5vw, 1.8rem); }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; padding: 0; list-style: none; }
 .skill-tags li { padding: 5px 10px; border: 1px solid #ececea26; border-radius: 100px; color: var(--ink); font-size: .875rem; line-height: 1.4; }
 .footer { min-height: 78px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .875rem; }
