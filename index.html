@@ -24,21 +24,22 @@
     </div>
   </header>
 
+  <div class="pond-petals" aria-hidden="true">
+    <span style="--x: 11%; --size: 15px; --drift: 13vw; --duration: 19s; --delay: -5s"></span>
+    <span style="--x: 33%; --size: 12px; --drift: -8vw; --duration: 16s; --delay: -10s"></span>
+    <span style="--x: 52%; --size: 17px; --drift: 7vw; --duration: 21s; --delay: -7s"></span>
+    <span style="--x: 69%; --size: 10px; --drift: -12vw; --duration: 17s; --delay: -3s"></span>
+    <span style="--x: 86%; --size: 13px; --drift: -9vw; --duration: 20s; --delay: -13s"></span>
+    <span style="--x: 21%; --size: 11px; --drift: 11vw; --duration: 22s; --delay: -15s"></span>
+    <span style="--x: 43%; --size: 18px; --drift: 15vw; --duration: 18s; --delay: -2s"></span>
+    <span style="--x: 77%; --size: 12px; --drift: 8vw; --duration: 24s; --delay: -12s"></span>
+  </div>
+
   <main id="main">
     <section id="hero" class="hero" aria-labelledby="hero-name">
       <div class="hero-art" aria-hidden="true">
         <img src="assets/lily-pond-live-poster.webp" alt="" width="1920" height="1080" fetchpriority="high">
         <video id="hero-video" data-src="assets/lily-pond-live-1080p.mp4" muted loop playsinline preload="none"></video>
-      </div>
-      <div class="pond-petals" aria-hidden="true">
-        <span style="--x: 11%; --size: 15px; --drift: 13vw; --duration: 19s; --delay: -5s"></span>
-        <span style="--x: 33%; --size: 12px; --drift: -8vw; --duration: 16s; --delay: -10s"></span>
-        <span style="--x: 52%; --size: 17px; --drift: 7vw; --duration: 21s; --delay: -7s"></span>
-        <span style="--x: 69%; --size: 10px; --drift: -12vw; --duration: 17s; --delay: -3s"></span>
-        <span style="--x: 86%; --size: 13px; --drift: -9vw; --duration: 20s; --delay: -13s"></span>
-        <span style="--x: 21%; --size: 11px; --drift: 11vw; --duration: 22s; --delay: -15s"></span>
-        <span style="--x: 43%; --size: 18px; --drift: 15vw; --duration: 18s; --delay: -2s"></span>
-        <span style="--x: 77%; --size: 12px; --drift: 8vw; --duration: 24s; --delay: -12s"></span>
       </div>
       <div class="pond-ripples" aria-hidden="true"></div>
       <div class="hero-loader">
@@ -53,10 +54,6 @@
           <h1 id="hero-name">Yukon <em>Peng</em></h1>
           <p class="summary">I build local AI tools for developers and spaced-repetition software for language learners.</p>
           <a class="button button-primary" href="#work">View projects</a>
-        </div>
-        <div class="hero-controls">
-          <p id="video-status" role="status" hidden></p>
-          <button type="button" id="motion" class="motion" hidden>Pause motion</button>
         </div>
       </div>
     </section>

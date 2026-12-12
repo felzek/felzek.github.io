@@ -1,32 +1,26 @@
 const hero = document.querySelector('#hero');
+const petals = document.querySelector('.pond-petals');
 const ripples = hero.querySelector('.pond-ripples');
 const firstProject = document.querySelector('#work .projects li');
 const video = document.querySelector('#hero-video');
-const motionControl = document.querySelector('#motion');
-const videoStatus = document.querySelector('#video-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wideScreen = matchMedia('(min-width: 800px)');
 
-let motionEnabled = !reducedMotion.matches;
 let heroInView = true;
 let loaderTimeout;
 let scrollFrame;
 const activeReveals = new Set();
 
-function effectsEnabled() {
-  return motionEnabled && !reducedMotion.matches;
-}
-
 function schedulePondScroll() {
-  if (scrollFrame || !effectsEnabled()) return;
+  if (scrollFrame || reducedMotion.matches) return;
 
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = undefined;
-    if (!effectsEnabled()) return;
+    if (reducedMotion.matches) return;
 
     const { top, height } = hero.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -top / height));
-    hero.style.setProperty('--pond-scroll', progress);
+    document.body.style.setProperty('--pond-scroll', progress);
   });
 }
 
@@ -41,26 +35,21 @@ function showLoader() {
   loaderTimeout = setTimeout(hideLoader, 6500);
 }
 
-function showPlaybackError(error) {
-  motionEnabled = false;
-  updateMotion();
-  videoStatus.textContent = error?.name === 'NotAllowedError'
-    ? 'Press Play motion to start the clip.'
-    : 'The video couldn’t load. Press Play motion to retry.';
-  videoStatus.hidden = false;
+function showPoster() {
+  video.removeAttribute('data-has-frame');
+  hideLoader();
 }
 
 function updateMotion() {
-  hero.toggleAttribute('data-petals-active', effectsEnabled() && heroInView && !document.hidden);
-  if (effectsEnabled()) {
-    schedulePondScroll();
-  } else {
+  petals.toggleAttribute('data-active', !reducedMotion.matches && !document.hidden);
+  if (reducedMotion.matches) {
     ripples.replaceChildren();
     for (const reveal of activeReveals) reveal.cancel();
+  } else {
+    schedulePondScroll();
   }
 
-  motionControl.textContent = motionEnabled ? 'Pause motion' : 'Play motion';
-  if (!motionEnabled || !heroInView || document.hidden) {
+  if (reducedMotion.matches || !heroInView || document.hidden) {
     hideLoader();
     video.pause();
     return;
@@ -79,7 +68,7 @@ function updateMotion() {
   video.play().catch((error) => {
     if (error.name === 'AbortError' || source !== video.getAttribute('src')) return;
     if (error.name === 'NotSupportedError' && useOriginalVideo()) return;
-    showPlaybackError(error);
+    showPoster();
   });
 }
 
@@ -90,15 +79,10 @@ function useOriginalVideo() {
   return true;
 }
 
-motionControl.addEventListener('click', () => {
-  motionEnabled = !motionEnabled;
-  updateMotion();
-});
 reducedMotion.addEventListener('change', () => {
-  motionEnabled = !reducedMotion.matches;
   if (reducedMotion.matches) {
-    video.removeAttribute('data-has-frame');
-    hero.style.removeProperty('--pond-scroll');
+    showPoster();
+    document.body.style.removeProperty('--pond-scroll');
   }
   updateMotion();
 });
@@ -107,12 +91,12 @@ window.addEventListener('scroll', schedulePondScroll, { passive: true });
 window.addEventListener('resize', schedulePondScroll);
 for (const type of ['pageswap', 'pagereveal']) {
   window.addEventListener(type, event => {
-    if (!effectsEnabled()) event.viewTransition?.skipTransition();
+    if (reducedMotion.matches) event.viewTransition?.skipTransition();
   });
 }
 
 hero.addEventListener('click', (event) => {
-  if (!effectsEnabled() || hero.hasAttribute('data-loading') || event.target.closest('.intro, .hero-controls')) return;
+  if (reducedMotion.matches || hero.hasAttribute('data-loading') || event.target.closest('.intro')) return;
 
   const { left, top } = hero.getBoundingClientRect();
   const ripple = document.createElement('span');
@@ -126,11 +110,10 @@ hero.addEventListener('click', (event) => {
 video.addEventListener('playing', () => {
   hideLoader();
   video.setAttribute('data-has-frame', '');
-  videoStatus.hidden = true;
 });
 video.addEventListener('error', () => {
-  video.removeAttribute('data-has-frame');
-  if (!useOriginalVideo()) showPlaybackError();
+  showPoster();
+  useOriginalVideo();
 });
 
 new IntersectionObserver(([entry]) => {
@@ -143,7 +126,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
   for (const { target, intersectionRatio } of entries) {
     if (intersectionRatio < revealThreshold) continue;
     observer.unobserve(target);
-    if (!effectsEnabled() || target.matches(':focus-within')) continue;
+    if (reducedMotion.matches || target.matches(':focus-within')) continue;
 
     const reveal = target.animate([
       { opacity: .65, transform: 'translateY(14px)' },
@@ -157,4 +140,3 @@ revealObserver.observe(firstProject);
 document.querySelectorAll('.skill-card').forEach(card => revealObserver.observe(card));
 
 updateMotion();
-motionControl.hidden = false;
