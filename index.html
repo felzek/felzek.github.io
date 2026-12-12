@@ -8,8 +8,8 @@
   <meta property="og:title" content="Yukon Peng — Fieldwork">
   <meta property="og:description" content="Yukon Peng’s engineering portfolio, featuring personal projects and work from HathawayTech.">
   <title>Yukon Peng — Fieldwork</title>
-  <link rel="stylesheet" href="home.css">
-  <script defer src="home-motion.js"></script>
+  <link rel="stylesheet" href="home.css?v=adaptive-pond">
+  <script defer src="home-motion.js?v=adaptive-pond"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,13 +39,17 @@
     <section id="hero" class="hero" aria-labelledby="hero-name">
       <div class="hero-art" aria-hidden="true">
         <img src="assets/lily-pond-live-poster.webp" alt="" width="1920" height="1080" fetchpriority="high">
-        <video id="hero-video" data-src="assets/lily-pond-live-1080p.mp4" muted loop playsinline preload="none"></video>
+        <video id="hero-video"
+          data-src="assets/lily-pond-live-1080p.mp4"
+          data-medium-src="assets/lily-pond-live-720p.mp4"
+          data-light-src="assets/lily-pond-live-480p.mp4"
+          muted loop playsinline preload="none"></video>
       </div>
       <div class="pond-ripples" aria-hidden="true"></div>
       <div class="hero-loader">
         <div class="loader-indicator">
           <span class="loader-mark" aria-hidden="true"></span>
-          <p role="status">Loading background</p>
+          <p role="status">Loading pond animation</p>
         </div>
       </div>
       <div class="shell hero-layout">

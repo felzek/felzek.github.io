@@ -95,7 +95,6 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #101213b8;
   opacity: 0;
   visibility: hidden;
   transition: opacity 240ms ease, visibility 240ms ease;
@@ -103,24 +102,19 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .hero[data-loading] .hero-loader { opacity: 1; visibility: visible; }
 .loader-indicator {
   position: absolute;
-  inset: 46% auto auto 41%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  inset: auto auto 20px clamp(18px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--ink);
-  font: 500 .875rem/1.4 var(--mono);
-  text-align: center;
-  white-space: nowrap;
+  font: 500 .75rem/1.4 var(--mono);
 }
 .loader-mark {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 70px;
-  height: 70px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--accent) 0 4px, transparent 5px);
+  background: radial-gradient(circle, var(--accent) 0 2px, transparent 3px);
 }
 .loader-mark::before, .loader-mark::after {
   content: "";
@@ -228,7 +222,6 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
   .hero-art :is(img, video) { object-position: 43% center; }
   .hero-art::after { background: linear-gradient(0deg, var(--page), #101213db 24%, #1012136e 46%, transparent 69%); }
   .pond-petals span:nth-child(n+6) { display: none; }
-  .loader-indicator { top: 33%; left: 50%; }
   .hero-layout { min-height: max(660px, 100vh); min-height: max(660px, 100svh); align-content: end; padding-block: 330px 72px; }
   .intro { justify-self: start; width: min(100%, 440px); }
   h1 { font-size: clamp(3.4rem, 10.5vw, 5.25rem); }

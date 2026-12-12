@@ -4,10 +4,12 @@ const ripples = hero.querySelector('.pond-ripples');
 const firstProject = document.querySelector('#work .projects li');
 const video = document.querySelector('#hero-video');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const wideScreen = matchMedia('(min-width: 800px)');
+const videoSources = [video.dataset.src, video.dataset.mediumSrc, video.dataset.lightSrc];
 
-let heroInView = true;
+let heroInView = false;
+let sourceIndex;
 let loaderTimeout;
+let startupTimeout;
 let scrollFrame;
 const activeReveals = new Set();
 
@@ -26,18 +28,56 @@ function schedulePondScroll() {
 
 function hideLoader() {
   clearTimeout(loaderTimeout);
+  clearTimeout(startupTimeout);
   hero.removeAttribute('data-loading');
-}
-
-function showLoader() {
-  if (video.hasAttribute('data-has-frame') || hero.hasAttribute('data-loading')) return;
-  hero.setAttribute('data-loading', '');
-  loaderTimeout = setTimeout(hideLoader, 6500);
 }
 
 function showPoster() {
   video.removeAttribute('data-has-frame');
   hideLoader();
+  if (!video.hasAttribute('src')) return;
+  video.removeAttribute('src');
+  video.load();
+}
+
+function preferredSourceIndex() {
+  const { saveData, effectiveType, downlink } = navigator.connection ?? {};
+  if (saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || downlink < .55) {
+    return videoSources.length;
+  }
+  if (effectiveType === '3g' || downlink < 1.7) return 2;
+  return downlink >= 6 ? 0 : 1;
+}
+
+function trySmallerVideo() {
+  sourceIndex++;
+  showPoster();
+  playPondVideo();
+}
+
+function playPondVideo() {
+  if (reducedMotion.matches || !heroInView || document.hidden) return;
+  sourceIndex ??= preferredSourceIndex();
+  const source = videoSources[sourceIndex];
+  if (!source) return;
+
+  if (source !== video.getAttribute('src')) video.src = source;
+  if (!video.paused) return;
+
+  if (!video.hasAttribute('data-has-frame')) {
+    loaderTimeout = setTimeout(() => hero.setAttribute('data-loading', ''), 650);
+    startupTimeout = setTimeout(trySmallerVideo, 4500);
+  }
+
+  video.play().catch((error) => {
+    if (error.name === 'AbortError' || source !== video.getAttribute('src')) return;
+    if (error.name === 'NotAllowedError') {
+      sourceIndex = videoSources.length;
+      showPoster();
+    } else {
+      trySmallerVideo();
+    }
+  });
 }
 
 function updateMotion() {
@@ -54,29 +94,7 @@ function updateMotion() {
     video.pause();
     return;
   }
-
-  if (!video.hasAttribute('src')) {
-    const useUhd = wideScreen.matches && !navigator.connection?.saveData;
-    video.src = useUhd && video.dataset.uhdSrc ? video.dataset.uhdSrc : video.dataset.src;
-  } else if (video.error) {
-    video.load();
-  }
-  if (!video.paused) return;
-  showLoader();
-
-  const source = video.getAttribute('src');
-  video.play().catch((error) => {
-    if (error.name === 'AbortError' || source !== video.getAttribute('src')) return;
-    if (error.name === 'NotSupportedError' && useOriginalVideo()) return;
-    showPoster();
-  });
-}
-
-function useOriginalVideo() {
-  if (video.getAttribute('src') !== video.dataset.uhdSrc) return false;
-  video.src = video.dataset.src;
-  updateMotion();
-  return true;
+  playPondVideo();
 }
 
 reducedMotion.addEventListener('change', () => {
@@ -96,7 +114,7 @@ for (const type of ['pageswap', 'pagereveal']) {
 }
 
 hero.addEventListener('click', (event) => {
-  if (reducedMotion.matches || hero.hasAttribute('data-loading') || event.target.closest('.intro')) return;
+  if (reducedMotion.matches || event.target.closest('.intro')) return;
 
   const { left, top } = hero.getBoundingClientRect();
   const ripple = document.createElement('span');
@@ -112,8 +130,7 @@ video.addEventListener('playing', () => {
   video.setAttribute('data-has-frame', '');
 });
 video.addEventListener('error', () => {
-  showPoster();
-  useOriginalVideo();
+  if (video.hasAttribute('src')) trySmallerVideo();
 });
 
 new IntersectionObserver(([entry]) => {
