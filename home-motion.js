@@ -154,6 +154,6 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
   }
 }, { threshold: revealThreshold });
 revealObserver.observe(firstProject);
-document.querySelectorAll('.skill-card').forEach(card => revealObserver.observe(card));
+document.querySelectorAll('.skill-card, .featured-game').forEach(item => revealObserver.observe(item));
 
 updateMotion();

@@ -8,8 +8,8 @@
   <meta property="og:title" content="Yukon Peng — Fieldwork">
   <meta property="og:description" content="Yukon Peng’s engineering portfolio, featuring personal projects and work from HathawayTech.">
   <title>Yukon Peng — Fieldwork</title>
-  <link rel="stylesheet" href="home.css?v=resume">
-  <script defer src="home-motion.js?v=adaptive-pond"></script>
+  <link rel="stylesheet" href="home.css?v=featured-game">
+  <script defer src="home-motion.js?v=featured-game"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -133,17 +133,34 @@
 
     <section class="shell section work" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected <em>work.</em></h2>
+      <section class="featured-game" id="pantheon-survivors" aria-labelledby="pantheon-title">
+        <img src="assets/pantheon-survivors.webp" width="1440" height="930" loading="lazy" decoding="async"
+          alt="Zeus calls down lightning on the Bronze Sentinel in the Mount Olympus arena.">
+        <div class="game-details">
+          <svg class="game-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <g id="laurel">
+              <path d="M51 75C22 69 7 50 11 23"/>
+              <path d="M11 33Q4 23 15 11Q16 24 11 33ZM13 44Q3 40 2 27Q11 32 13 44ZM19 56Q7 54 5 44Q15 46 19 56ZM30 66Q17 68 11 59Q22 58 30 66Z"/>
+              <path d="M13 44Q12 32 23 28Q22 38 13 44ZM19 56Q16 45 26 39Q26 50 19 56ZM30 66Q22 59 30 49Q35 59 30 66Z"/>
+            </g>
+            <use href="#laurel" transform="translate(96 0) scale(-1 1)"/>
+            <path d="M56 4 31 41H46L40 67 66 29H51Z" stroke-width="2"/>
+          </svg>
+          <p class="eyebrow">Featured game</p>
+          <h3 id="pantheon-title">Pantheon <em>Survivors</em></h3>
+          <p class="game-description">Choose a god and face five bosses on Mount Olympus. Each time you level up, pick one of three blessings, like Chain Lightning or Phantom Dash.</p>
+          <ul class="game-stack" role="list" aria-label="Built with">
+            <li>JavaScript</li>
+            <li>Three.js</li>
+          </ul>
+          <a class="button button-primary" href="https://pantheon-survivors.vercel.app/">Play Game <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
       <section class="work-group" aria-labelledby="personal-title">
         <h3 id="personal-title">Personal projects</h3>
         <ul class="projects">
           <li><a href="freedomcoder.html"><strong>FreedomCoder</strong><span>A terminal toolkit for coding with a local language model.</span></a></li>
           <li><a href="ciguang.html"><strong>Ciguang Vocabulary</strong><span>Short English vocabulary reviews for Chinese-speaking learners.</span></a></li>
-          <li>
-            <a href="pantheon-survivors.html">
-              <strong>Pantheon Survivors</strong>
-              <span>A browser survival game where you choose a god and battle mythological enemies.</span>
-            </a>
-          </li>
         </ul>
       </section>
       <section class="work-group" id="hathawaytech" aria-labelledby="organization-title">
