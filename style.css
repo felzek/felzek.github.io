@@ -214,6 +214,26 @@ footer { border-top: 1px solid var(--rule); }
 }
 
 .case-byline a { text-decoration: underline; text-underline-offset: .24em; }
+.game-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.play-game {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.play-game:hover { background: var(--accent); }
 .case-story .case-grid {
   display: grid;
   grid-template-columns: 1fr .9fr;
@@ -256,6 +276,7 @@ footer { border-top: 1px solid var(--rule); }
 }
 
 @media (max-width: 760px) {
+  .game-intro { flex-direction: column; align-items: flex-start; }
   .hero { grid-template-columns: 1fr; gap: 25px; }
   .hero h1 { font-size: clamp(3.6rem, 11vw, 5.6rem); }
   .instrument { width: min(100%, 580px); }
@@ -264,11 +285,12 @@ footer { border-top: 1px solid var(--rule); }
   .work-group { gap: 10px; }
   .work-group > h3 { padding-top: 0; }
   .case-cover { max-height: 380px; object-fit: cover; }
+  .case-cover.gameplay { max-height: none; }
 }
 
 @media (max-width: 420px) {
-  .mast-inner { min-height: 59px; }
-  .mast nav { gap: 12px; font-size: .82rem; }
+  .mast-inner { min-height: 59px; flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
+  .mast nav { gap: clamp(8px, 2.5vw, 12px); font-size: .8125rem; }
   .hero h1 { margin-block: 16px; font-size: clamp(3.05rem, 13vw, 3.6rem); }
   .hero-intro { margin-bottom: 17px; }
   .project-link { grid-template-columns: 78px 1fr auto; gap: 11px; }

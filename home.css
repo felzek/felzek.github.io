@@ -156,6 +156,33 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
 .projects a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .projects a span { color: var(--muted); line-height: 1.55; }
 
+.resume-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+.resume-heading h2 { margin: 0; }
+.resume-heading .button { gap: 12px; border-color: var(--line); }
+.resume-heading .button:hover { border-color: var(--accent); }
+.resume-heading .button span { font-size: 1.15rem; }
+.resume-list { margin: 0; padding: 0; list-style: none; }
+.resume-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.resume-list li + li { padding-top: 18px; }
+.resume-list h4 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+.resume-list span { color: var(--muted); font: .8rem/1.5 var(--mono); }
+.resume-list p { grid-column: 1 / -1; max-width: 68ch; color: var(--muted); line-height: 1.55; }
+.resume-list .role { margin-bottom: 4px; color: var(--accent); }
+
 .section + .section { border-top: 1px solid var(--line); }
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .skill-card {
@@ -232,9 +259,15 @@ h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.
 @media (max-width: 540px) {
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
   .skill-card--ai { grid-column: auto; }
+  .resume-list li { grid-template-columns: 1fr; }
+  .resume-list span { grid-row: 1; }
 }
 @media (max-width: 460px) {
   .work-group { grid-template-columns: 1fr; }
+  .resume-heading { margin-bottom: 10px; }
+  .profile-page .mast-inner { flex-wrap: wrap; padding-block: 12px; }
+  nav { gap: clamp(9px, 3.2vw, 14px); }
+  nav a { font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
