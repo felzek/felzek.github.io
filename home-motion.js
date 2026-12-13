@@ -1,7 +1,6 @@
 const hero = document.querySelector('#hero');
 const petals = document.querySelector('.pond-petals');
 const ripples = hero.querySelector('.pond-ripples');
-const firstProject = document.querySelector('#work .projects li');
 const video = document.querySelector('#hero-video');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const videoSources = [video.dataset.src, video.dataset.mediumSrc, video.dataset.lightSrc];
@@ -153,7 +152,6 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
     reveal.finished.catch(() => {}).finally(() => activeReveals.delete(reveal));
   }
 }, { threshold: revealThreshold });
-revealObserver.observe(firstProject);
-document.querySelectorAll('.skill-card, .featured-game').forEach(item => revealObserver.observe(item));
+document.querySelectorAll('.skill-card, .project').forEach(item => revealObserver.observe(item));
 
 updateMotion();

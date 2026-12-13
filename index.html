@@ -8,8 +8,8 @@
   <meta property="og:title" content="Yukon Peng — Fieldwork">
   <meta property="og:description" content="Yukon Peng’s engineering portfolio, featuring personal projects and work from HathawayTech.">
   <title>Yukon Peng — Fieldwork</title>
-  <link rel="stylesheet" href="home.css?v=featured-game">
-  <script defer src="home-motion.js?v=featured-game"></script>
+  <link rel="stylesheet" href="home.css?v=project-gallery">
+  <script defer src="home-motion.js?v=project-gallery"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -132,44 +132,163 @@
     </section>
 
     <section class="shell section work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected <em>work.</em></h2>
-      <section class="featured-game" id="pantheon-survivors" aria-labelledby="pantheon-title">
+      <div class="work-heading">
+        <h2 id="work-title">Selected <em>work.</em></h2>
+        <a href="#hathawaytech">HathawayTech projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <section class="project" id="pantheon-survivors" aria-labelledby="pantheon-title">
         <img src="assets/pantheon-survivors.webp" width="1440" height="930" loading="lazy" decoding="async"
           alt="Zeus calls down lightning on the Bronze Sentinel in the Mount Olympus arena.">
-        <div class="game-details">
-          <svg class="game-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-            <g id="laurel">
-              <path d="M51 75C22 69 7 50 11 23"/>
-              <path d="M11 33Q4 23 15 11Q16 24 11 33ZM13 44Q3 40 2 27Q11 32 13 44ZM19 56Q7 54 5 44Q15 46 19 56ZM30 66Q17 68 11 59Q22 58 30 66Z"/>
-              <path d="M13 44Q12 32 23 28Q22 38 13 44ZM19 56Q16 45 26 39Q26 50 19 56ZM30 66Q22 59 30 49Q35 59 30 66Z"/>
+        <div class="project-details">
+          <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <g id="wreath">
+              <g id="laurel">
+                <path d="M51 75C22 69 7 50 11 23"/>
+                <path d="M11 33Q4 23 15 11Q16 24 11 33ZM13 44Q3 40 2 27Q11 32 13 44ZM19 56Q7 54 5 44Q15 46 19 56ZM30 66Q17 68 11 59Q22 58 30 66Z"/>
+                <path d="M13 44Q12 32 23 28Q22 38 13 44ZM19 56Q16 45 26 39Q26 50 19 56ZM30 66Q22 59 30 49Q35 59 30 66Z"/>
+              </g>
+              <use href="#laurel" transform="translate(96 0) scale(-1 1)"/>
             </g>
-            <use href="#laurel" transform="translate(96 0) scale(-1 1)"/>
             <path d="M56 4 31 41H46L40 67 66 29H51Z" stroke-width="2"/>
           </svg>
           <p class="eyebrow">Featured game</p>
-          <h3 id="pantheon-title">Pantheon <em>Survivors</em></h3>
-          <p class="game-description">Choose a god and face five bosses on Mount Olympus. Each time you level up, pick one of three blessings, like Chain Lightning or Phantom Dash.</p>
-          <ul class="game-stack" role="list" aria-label="Built with">
+          <h3 class="project-title" id="pantheon-title">Pantheon <em>Survivors</em></h3>
+          <p class="project-description">Choose a god and face five bosses on Mount Olympus. Each time you level up, pick one of three blessings, like Chain Lightning or Phantom Dash.</p>
+          <ul class="project-stack" role="list" aria-label="Built with">
             <li>JavaScript</li>
             <li>Three.js</li>
           </ul>
           <a class="button button-primary" href="https://pantheon-survivors.vercel.app/">Play Game <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-      <section class="work-group" aria-labelledby="personal-title">
-        <h3 id="personal-title">Personal projects</h3>
-        <ul class="projects">
-          <li><a href="freedomcoder.html"><strong>FreedomCoder</strong><span>A terminal toolkit for coding with a local language model.</span></a></li>
-          <li><a href="ciguang.html"><strong>Ciguang Vocabulary</strong><span>Short English vocabulary reviews for Chinese-speaking learners.</span></a></li>
-        </ul>
+
+      <section class="project project-reversed" id="freedomcoder" aria-labelledby="freedomcoder-title">
+        <img src="assets/freedom.webp" width="768" height="512" loading="lazy" decoding="async"
+          alt="A glowing prompt on a vintage terminal.">
+        <div class="project-details">
+          <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#wreath"/>
+            <path d="M33 20 47 34 33 48M48 48H65" stroke-width="3"/>
+          </svg>
+          <p class="eyebrow">Developer tools</p>
+          <h3 class="project-title" id="freedomcoder-title">Freedom<em>Coder</em></h3>
+          <p class="project-description">Give a local coding assistant just the files it needs. Ask Qwen for a plan, a code review, or a proposed patch that follows your repository’s instructions.</p>
+          <ul class="project-stack" role="list" aria-label="Built with">
+            <li>Python</li>
+            <li>Ollama</li>
+            <li>Qwen</li>
+          </ul>
+          <a class="button button-primary" href="https://github.com/felzek/FreedomCoder" aria-label="View on GitHub — FreedomCoder">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
-      <section class="work-group" id="hathawaytech" aria-labelledby="organization-title">
-        <h3 id="organization-title">HathawayTech</h3>
-        <ul class="projects">
-          <li><a href="humanizer.html"><strong>Humanizer</strong><span>A writing editor for comparing AI-generated drafts with their revisions.</span></a></li>
-          <li><a href="tickfill-relay.html"><strong>Tickfill Relay</strong><span>A Discord message pipeline for structured signals and simulated trade records.</span></a></li>
-          <li><a href="tg-search.html"><strong>TG Search</strong><span>A Rust search prototype for Chinese-language queries over public Telegram content.</span></a></li>
-        </ul>
+
+      <section class="project" id="ciguang" aria-labelledby="ciguang-title">
+        <img src="assets/ciguang.webp" width="768" height="512" loading="lazy" decoding="async"
+          alt="Vocabulary cards with the Chinese character 词 on top.">
+        <div class="project-details">
+          <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#wreath"/>
+            <path d="M48 24Q39 16 28 18V46Q39 44 48 52Q57 44 68 46V18Q57 16 48 24V52M33 26Q38 26 43 29M33 33Q38 33 43 36M63 26Q58 26 53 29M63 33Q58 33 53 36"/>
+          </svg>
+          <p class="eyebrow">Language learning</p>
+          <h3 class="project-title" id="ciguang-title">Ciguang <em>Vocabulary</em></h3>
+          <p class="project-description">Chinese-speaking learners practice eight English words per session. The app mixes new words with scheduled reviews and saves progress in the browser.</p>
+          <ul class="project-stack" role="list" aria-label="Built with">
+            <li>TypeScript</li>
+            <li>React</li>
+          </ul>
+          <a class="button button-primary" href="https://github.com/felzek/ciguang-vocabulary" aria-label="View on GitHub — Ciguang Vocabulary">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="hathawaytech" aria-labelledby="organization-title">
+        <h3 id="organization-title">HathawayTech <em>projects.</em></h3>
+        <section class="project project-reversed" id="humanizer" aria-labelledby="humanizer-title">
+          <img src="assets/humanizer.webp" width="840" height="459" loading="lazy" decoding="async"
+            alt="A text cursor beside uppercase and lowercase letterforms.">
+          <div class="project-details">
+            <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <use href="#wreath"/>
+              <path d="M31 51 36 29 51 20 62 31 53 46Z M49 18 55 12 70 27 64 33Z M31 51 42 40M36 56H61"/><circle cx="44" cy="38" r="3"/>
+            </svg>
+            <p class="eyebrow">Writing tools</p>
+            <h4 class="project-title" id="humanizer-title">Humanizer</h4>
+            <p class="project-description">Rewrite an AI draft and compare both versions side by side. Check that names, numbers, and quotations still match the original before using the revision.</p>
+            <ul class="project-stack" role="list" aria-label="Built with">
+              <li>TypeScript</li>
+              <li>Next.js</li>
+              <li>Python</li>
+            </ul>
+            <details class="project-example">
+              <summary class="button button-primary">Compare drafts <span aria-hidden="true"></span></summary>
+              <dl>
+                <dt>Sample draft</dt>
+                <dd>We are pleased to announce that the new library will be opening its doors to the public on May 6 at 9 a.m.</dd>
+                <dt>Revision</dt>
+                <dd>The new library opens May 6 at 9 a.m.</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
+
+        <section class="project" id="tickfill-relay" aria-labelledby="tickfill-relay-title">
+          <img src="assets/tickfill.webp" width="840" height="459" loading="lazy" decoding="async"
+            alt="Parallel signal waves flowing across a dark field.">
+          <div class="project-details">
+            <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <use href="#wreath"/>
+              <path d="M26 35H35L41 21 49 49 56 30 60 35H70M30 19A25 25 0 0 1 66 19M33 52A25 25 0 0 0 63 52" stroke-width="2"/>
+            </svg>
+            <p class="eyebrow">Event processing</p>
+            <h4 class="project-title" id="tickfill-relay-title">Tickfill <em>Relay</em></h4>
+            <p class="project-description">Tickfill Relay turns Discord messages into structured signals for paper trading. Reviewers can compare each simulated trade with the original post.</p>
+            <ul class="project-stack" role="list" aria-label="Built with">
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <details class="project-example">
+              <summary class="button button-primary">Trace a message <span aria-hidden="true"></span></summary>
+              <dl>
+                <dt>Sample Discord post</dt>
+                <dd>“Paper trade today — buy 10 shares of DEMO at $25 each.”</dd>
+                <dt>Extracted signal</dt>
+                <dd>DEMO · Buy · 10 shares · $25 per share</dd>
+                <dt>Simulated trade</dt>
+                <dd>The ledger records a $250 purchase. The archive keeps the original wording for review.</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
+
+        <section class="project project-reversed" id="tg-search" aria-labelledby="tg-search-title">
+          <img src="assets/tg-search.webp" width="840" height="459" loading="lazy" decoding="async"
+            alt="A magnifying glass over Chinese characters.">
+          <div class="project-details">
+            <svg class="project-crest" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <use href="#wreath"/>
+              <circle cx="43" cy="29" r="15"/><path d="M35 29A8 8 0 0 1 43 21M54 40 66 52 62 56 50 44Z" stroke-width="2"/>
+            </svg>
+            <p class="eyebrow">Search prototype</p>
+            <h4 class="project-title" id="tg-search-title">TG <em>Search</em></h4>
+            <p class="project-description">A Rust prototype for searching public Telegram posts in Chinese. Its streaming importer reads posts one at a time and logs what it receives.</p>
+            <ul class="project-stack" role="list" aria-label="Built with">
+              <li>Rust</li>
+              <li>Cargo</li>
+            </ul>
+            <details class="project-example">
+              <summary class="button button-primary">See a sample import <span aria-hidden="true"></span></summary>
+              <dl>
+                <dt>Example post</dt>
+                <dd><span lang="zh-Hans">图书馆周六开放。</span> The library opens on Saturday.</dd>
+                <dt>Sample import log</dt>
+                <dd>1 post received · 1 imported · 0 skipped</dd>
+                <dt>What’s been tested</dt>
+                <dd>The importer and log passed checks on a test dataset. Search relevance on real queries remains untested.</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
       </section>
     </section>
 
