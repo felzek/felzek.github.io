@@ -1,4 +1,4 @@
-# Fieldwork
+# Yukon Peng · Engineering portfolio
 
 Yukon Peng’s personal engineering portfolio. The site is written in HTML, CSS, and JavaScript and runs directly on GitHub Pages.
 
@@ -8,4 +8,6 @@ Run `python3 -m http.server 8000` from the repository root, then open [localhost
 
 ## Contents
 
-The homepage features engineering skills, personal projects, and HathawayTech work. The lily pond hero plays a site-specific 1080p render and shows a matching still while the video buffers. The motion control follows the system’s reduced-motion setting and pauses the video, tap ripples, and scroll effects.
+The [homepage](https://felzek.github.io/) features engineering skills, six personal and HathawayTech projects, and a downloadable résumé. The [FreedomCoder example](https://felzek.github.io/#freedomcoder) compares two Python expressions with a browser-side calculation. It uses an illustrative patch and runs without a model or server.
+
+The pond starts with a still image. Depending on the browser’s connection estimate, the site can play a 1080p, 720p or 480p loop and step down if playback stalls. Reduced motion, data saving and very slow connections keep the still image. The project links and social profiles work with JavaScript disabled.

@@ -9,6 +9,9 @@ let heroInView = false;
 let sourceIndex;
 let loaderTimeout;
 let startupTimeout;
+let stallTimeout;
+let previousStall;
+let releaseTimeout;
 let scrollFrame;
 const activeReveals = new Set();
 
@@ -31,7 +34,14 @@ function hideLoader() {
   hero.removeAttribute('data-loading');
 }
 
+function resetBuffering() {
+  clearTimeout(stallTimeout);
+  stallTimeout = undefined;
+  previousStall = undefined;
+}
+
 function showPoster() {
+  resetBuffering();
   video.removeAttribute('data-has-frame');
   hideLoader();
   if (!video.hasAttribute('src')) return;
@@ -41,7 +51,7 @@ function showPoster() {
 
 function preferredSourceIndex() {
   const { saveData, effectiveType, downlink } = navigator.connection ?? {};
-  if (saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || downlink < .55) {
+  if (saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || downlink < .9) {
     return videoSources.length;
   }
   if (effectiveType === '3g' || downlink < 1.7) return 2;
@@ -49,9 +59,32 @@ function preferredSourceIndex() {
 }
 
 function trySmallerVideo() {
+  if (!video.hasAttribute('src')) return;
   sourceIndex++;
   showPoster();
   playPondVideo();
+}
+
+function watchBuffering() {
+  if (!video.hasAttribute('data-has-frame') || video.paused || !heroInView || document.hidden) return;
+  // Ignore brief waits at the loop boundary. Back off on two stalls or one prolonged wait.
+  if (stallTimeout) return;
+  stallTimeout = setTimeout(() => {
+    const now = performance.now();
+    if (previousStall !== undefined && now - previousStall < 10000) {
+      trySmallerVideo();
+      return;
+    }
+    previousStall = now;
+    stallTimeout = setTimeout(trySmallerVideo, 3000);
+  }, 750);
+}
+
+function releasePartialVideo() {
+  if (heroInView && !document.hidden) return;
+  const buffered = video.buffered;
+  if (buffered.length === 1 && buffered.start(0) < .1 && buffered.end(0) >= video.duration - .1) return;
+  showPoster();
 }
 
 function playPondVideo() {
@@ -80,6 +113,7 @@ function playPondVideo() {
 }
 
 function updateMotion() {
+  clearTimeout(releaseTimeout);
   petals.toggleAttribute('data-active', !reducedMotion.matches && !document.hidden);
   if (reducedMotion.matches) {
     ripples.replaceChildren();
@@ -90,7 +124,9 @@ function updateMotion() {
 
   if (reducedMotion.matches || !heroInView || document.hidden) {
     hideLoader();
+    resetBuffering();
     video.pause();
+    if (video.hasAttribute('src')) releaseTimeout = setTimeout(releasePartialVideo, 4000);
     return;
   }
   playPondVideo();
@@ -125,9 +161,13 @@ hero.addEventListener('click', (event) => {
 });
 
 video.addEventListener('playing', () => {
+  if (!video.hasAttribute('src') || video.paused) return;
+  clearTimeout(stallTimeout);
+  stallTimeout = undefined;
   hideLoader();
   video.setAttribute('data-has-frame', '');
 });
+video.addEventListener('waiting', watchBuffering);
 video.addEventListener('error', () => {
   if (video.hasAttribute('src')) trySmallerVideo();
 });
@@ -153,5 +193,29 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
   }
 }, { threshold: revealThreshold });
 document.querySelectorAll('.skill-card, .project').forEach(item => revealObserver.observe(item));
+
+const patchButton = document.querySelector('#try-patch');
+const patchExample = document.querySelector('#patch-example');
+const hours = document.querySelector('#hours');
+const patchResult = document.querySelector('#patch-result');
+
+function compareMinutes() {
+  const value = hours.valueAsNumber;
+  const duration = value + (value === 1 ? ' hour' : ' hours');
+  hours.setAttribute('aria-valuetext', duration);
+  patchResult.value = `${duration} · ${Math.trunc(value) * 60} min → ${Math.trunc(value * 60)} min`;
+}
+
+patchButton.hidden = false;
+patchButton.addEventListener('click', () => {
+  patchExample.hidden = !patchExample.hidden;
+  patchButton.setAttribute('aria-expanded', String(!patchExample.hidden));
+  patchButton.querySelector('span').textContent = patchExample.hidden ? '+' : '−';
+  if (!patchExample.hidden) {
+    patchExample.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+});
+hours.addEventListener('input', compareMinutes);
+compareMinutes();
 
 updateMotion();
